@@ -80,3 +80,148 @@ def test_is_emergency_stop_active():
     assert robot.is_emergency_stop_active() is True
 
 
+# Check if the gripper is working properly.
+def test_grip_success():
+
+    # Create FakeRobot with a successful grip outcome
+    robot = FakeRobot(grip_results=[True])
+
+    # Call close_gripper function to get gripper status
+    actual_close_gripper = robot.close_gripper()
+
+    # Expected command result
+    expected_close_gripper = True
+
+    # Check if actual values is equal to expected value
+    assert actual_close_gripper is expected_close_gripper
+
+    # Check actual gripper feedback
+    actual_gripper_feedback = robot.is_gripper_holding()
+    
+    # Expected gripper_feedback
+    expected_gripper_feedback = True
+    
+    # Check gripper feedback
+    assert actual_gripper_feedback is expected_gripper_feedback
+
+# Test Multiple Grip Cases
+def test_grip_failures_then_success():
+
+    # Create FakeRobot with two failures followed by success
+    robot = FakeRobot(grip_results=[False, False, True])
+
+    # .......... First gripping attempt .............
+    actual_close_gripper_1 = robot.close_gripper()
+
+    # Expected command result
+    expected_close_gripper_1 = True
+
+    # Check if actual values is equal to expected value
+    assert actual_close_gripper_1 is expected_close_gripper_1
+    
+    # Check actual gripper feedback
+    actual_gripper_feedback_1 = robot.is_gripper_holding()
+
+    # Expected gripper_feedback
+    expected_gripper_feedback_1 = False
+
+    # Check gripper feedback
+    assert actual_gripper_feedback_1 is expected_gripper_feedback_1
+
+    # ...... Second gripping attempt .............
+    actual_close_gripper_2 = robot.close_gripper()
+    
+    # Expected command result
+    expected_close_gripper_2 = True
+
+    # Check if actual values is equal to expected value
+    assert actual_close_gripper_2 is expected_close_gripper_2
+    
+    # Check actual gripper feedback
+    actual_gripper_feedback_2 = robot.is_gripper_holding()
+
+    # Expected gripper_feedback
+    expected_gripper_feedback_2 = False
+
+    # Check gripper feedback
+    assert actual_gripper_feedback_2 is expected_gripper_feedback_2
+
+    # .......... Third gripping attempt ...............
+    actual_close_gripper_3 = robot.close_gripper()
+        
+    # Expected command result
+    expected_close_gripper_3 = True
+
+    # Check if actual values is equal to expected value
+    assert actual_close_gripper_3 is expected_close_gripper_3
+    
+    # Check actual gripper feedback
+    actual_gripper_feedback_3 = robot.is_gripper_holding()
+
+    # Expected gripper_feedback
+    expected_gripper_feedback_3 = True
+
+    # Check gripper feedback
+    assert actual_gripper_feedback_3 is expected_gripper_feedback_3
+
+# Test case with all grip failures .. 
+def test_all_grip_attempts_fail():
+
+    # Create FakeRobot with three failed outcomes
+    robot = FakeRobot(grip_results=[False, False, False])
+
+    # .......... First gripping attempt .............
+    actual_close_gripper_1 = robot.close_gripper()
+
+    # Expected command result
+    expected_close_gripper_1 = True
+
+    # Check if actual values is equal to expected value
+    assert actual_close_gripper_1 is expected_close_gripper_1
+    
+    # Check actual gripper feedback
+    actual_gripper_feedback_1 = robot.is_gripper_holding()
+
+    # Expected gripper_feedback
+    expected_gripper_feedback_1 = False
+
+    # Check gripper feedback
+    assert actual_gripper_feedback_1 is expected_gripper_feedback_1
+
+    # ...... Second gripping attempt .............
+    actual_close_gripper_2 = robot.close_gripper()
+    
+    # Expected command result
+    expected_close_gripper_2 = True
+
+    # Check if actual values is equal to expected value
+    assert actual_close_gripper_2 is expected_close_gripper_2
+    
+    # Check actual gripper feedback
+    actual_gripper_feedback_2 = robot.is_gripper_holding()
+
+    # Expected gripper_feedback
+    expected_gripper_feedback_2 = False
+
+    # Check gripper feedback
+    assert actual_gripper_feedback_2 is expected_gripper_feedback_2
+
+    # .......... Third gripping attempt ...............
+    actual_close_gripper_3 = robot.close_gripper()
+        
+    # Expected command result
+    expected_close_gripper_3 = True
+
+    # Check if actual values is equal to expected value
+    assert actual_close_gripper_3 is expected_close_gripper_3
+    
+    # Check actual gripper feedback
+    actual_gripper_feedback_3 = robot.is_gripper_holding()
+
+    # Expected gripper_feedback
+    expected_gripper_feedback_3 = False
+
+    # Check gripper feedback
+    assert actual_gripper_feedback_3 is expected_gripper_feedback_3
+
+    
