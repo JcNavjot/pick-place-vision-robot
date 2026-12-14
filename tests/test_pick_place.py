@@ -212,37 +212,4 @@ def test_pick_and_place_no_part_detected():
 
     # 7. The gripper should not be holding anything
     assert robot.is_gripper_holding() is False
-
-
-# Test pick-and-place when no object is detected
-def test_pick_and_place_no_part_detected():
-
-    # 1. Create FakeRobot
-    robot = FakeRobot()
-
-    # 2. Create PickPlaceController
-    controller = PickPlaceController(robot)
-
-    # 3. Define example poses
-    approach_pose = (200, -75, 70, 30)
-    pick_pose = (200, -75, 20, 30)
-    place_pose = (300, 50, 20, 0)
-    home_pose = (0, 0, 100, 0)
-
-    # 4. Execute the operation using a provider that returns None
-    actual_operation = controller.execute_pick_and_place(
-        no_part_provider,
-        approach_pose,
-        pick_pose,
-        place_pose,
-        home_pose
-    )
-
-    # 5. The operation should fail because no part was detected
-    assert actual_operation is False
-
-    # 6. The robot should not have moved
-    assert robot.current_pose is None
-
-    # 7. The gripper should not be holding anything
-    assert robot.is_gripper_holding() is False
+    
