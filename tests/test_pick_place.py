@@ -17,32 +17,32 @@ def no_part_provider():
 # Test successful pick-and-place operation
 def test_successful_pick_and_place():
 
-    # 1. Create FakeRobot
+    # Create FakeRobot
     robot = FakeRobot()
 
-    # 2. Create PickPlaceController and inject FakeRobot
+    # Create PickPlaceController and inject FakeRobot
     controller = PickPlaceController(robot)
 
-    # 3. Define example poses
+    # Define example poses
     approach_pose = (200, -75, 70, 30)
     pick_pose = (200, -75, 20, 30)
     place_pose = (300, 50, 20, 0)
     home_pose = (0, 0, 100, 0)
 
-    # 4. Execute the complete pick-and-place operation
+    # Execute the complete pick-and-place operation
     # Actual Operation results..
     actual_operation = controller.execute_pick_and_place(fake_part_provider, approach_pose, pick_pose,
         place_pose, home_pose)
 
-    # 5. Assert that the operation succeeded
+    # Assert that the operation succeeded
     expected_operation = True
 
     assert actual_operation is expected_operation
 
-    # 6. Verify that the robot returned home
+    # Verify that the robot returned home
     assert robot.current_pose == home_pose
     
-    # 7. Verify that the gripper released the object
+    # Verify that the gripper released the object
     expected_gripper_status = False
 
     assert robot.is_gripper_holding() is expected_gripper_status
@@ -71,16 +71,16 @@ def test_pick_and_place_grip_failure():
         home_pose
     )
 
-    # 5. Expected operation result
+    # Expected operation result
     expected_operation = False
 
-    # 6. Compare actual and expected results
+    # Compare actual and expected results
     assert actual_operation is expected_operation
 
-    # 7. Check that the gripper is not holding an object
+    # Check that the gripper is not holding an object
     assert robot.is_gripper_holding() is False
 
-    # 8. Check that the robot did not proceed to the placement position
+    # Check that the robot did not proceed to the placement position
     # If the gripper can't hold the object, then robot shouldn't be moving to placing position as object won't be in the gripper.
     assert robot.current_pose == pick_pose
     assert robot.current_pose != place_pose
@@ -114,15 +114,15 @@ def test_pick_and_place_emergency_stop():
             home_pose
         )
 
-    # 6. Check that the operation failed
+    # Check that the operation failed
     expected_operation = False
 
     assert actual_operation is expected_operation
 
-    # 7. Check that the robot did not move
+    # Check that the robot did not move
     assert robot.current_pose is None
 
-    # 8. Check that the gripper is not holding an object
+    # Check that the gripper is not holding an object
     expected_gripper_status = False
     
     assert robot.is_gripper_holding() is expected_gripper_status
@@ -183,19 +183,19 @@ def test_pick_and_place_emergency_stop_during_operation():
 # Test pick-and-place when no object is detected
 def test_pick_and_place_no_part_detected():
 
-    # 1. Create FakeRobot
+    # Create FakeRobot
     robot = FakeRobot()
 
-    # 2. Create PickPlaceController
+    # Create PickPlaceController
     controller = PickPlaceController(robot)
 
-    # 3. Define example poses
+    # Define example poses
     approach_pose = (200, -75, 70, 30)
     pick_pose = (200, -75, 20, 30)
     place_pose = (300, 50, 20, 0)
     home_pose = (0, 0, 100, 0)
 
-    # 4. Execute the operation using a provider that returns None
+    # Execute the operation using a provider that returns None
     actual_operation = controller.execute_pick_and_place(
         no_part_provider,
         approach_pose,
@@ -204,12 +204,11 @@ def test_pick_and_place_no_part_detected():
         home_pose
     )
 
-    # 5. The operation should fail because no part was detected
+    # The operation should fail because no part was detected
     assert actual_operation is False
 
-    # 6. The robot should not have moved
+    # The robot should not have moved
     assert robot.current_pose is None
 
-    # 7. The gripper should not be holding anything
+    # The gripper should not be holding anything
     assert robot.is_gripper_holding() is False
-    

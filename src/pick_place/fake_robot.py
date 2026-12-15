@@ -23,6 +23,7 @@ class FakeRobot(RobotInterface):
 
         # Update the current pose of the robot.
         self.current_pose = pose
+        
         return True
 
     # Open the Gripper

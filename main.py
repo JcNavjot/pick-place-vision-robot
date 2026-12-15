@@ -1,8 +1,8 @@
 # Import camera functions
-from src.pick_place.camera import load_image, display_image
+from src.pick_place.camera import load_image, display_image, get_camera_image
 
 # Import vision functions
-from src.pick_place.vision import detect_rectangles_on_image
+from src.pick_place.vision import detect_rectangles_on_image, save_annotated_image
 
 # Import calibration functions
 from src.pick_place.calibration import (
@@ -21,17 +21,53 @@ from src.pick_place.poses import (
 from src.pick_place.fake_robot import FakeRobot
 from src.pick_place.pick_place_controller import PickPlaceController
 
+# Others
+import argparse
 
-# Main application function
+# Function to provide executing the script(with providing argument) with default image instead of a web cam
+def parse_arguments():
+
+    # Create argument parser
+    parser = argparse.ArgumentParser(
+        description="Pick and Place Vision Robot"
+    )
+
+    # Add optional image argument
+    parser.add_argument(
+        "--image",
+        type=str,
+        help="Path to image file. Skips webcam capture."
+    )
+
+    # Parse command-line arguments
+    args = parser.parse_args()
+
+    return args
+
+
+# ----------- Main application function ---------------
 def main():
 
-    # ---------- Image Processing ----------
+    # ---------- Input Image Processing -----------
     # Step 1: Load image
-    image = load_image("images/test_objects.jpeg")
+    # Load image from webcam. If not available, then load the default one.
+    
+    # Parse command-line arguments
+    args = parse_arguments()
 
+    # Load image based on input method
+    if args.image:
+        image = load_image(args.image)
+    else:
+        image = get_camera_image("images/test_objects.jpeg")
+     
+    # ------------ Vision Operations ---------------
     # Step 2: Detect objects
     detected_objects, image_with_rectangles = detect_rectangles_on_image(image)
 
+    # Save the Image
+    save_annotated_image(image_with_rectangles, "images/annotated_result.png")
+    
     # Step 3: Validate detection results
     if detected_objects is None:
         print("Error: Image processing failed.")
@@ -122,7 +158,7 @@ def main():
 
         generated_poses.append(object_poses)
 
-    # --------- Robot Controller ------------
+    # --------- Execute Robot Controller ------------
     # Step 10: Initialise fake robot and controller
 
     robot = FakeRobot()
@@ -160,9 +196,12 @@ def main():
         else:
             print(f"Object {index + 1}: Pick-and-place failed.")
 
-
-    # ------- # Step : Display the annotated image ---------
+    # --------- Output Image processing -----------
+    
+    # Display the annotated image
     display_image("Detected rectangles: ", image_with_rectangles)
 
+
+# ---------- Main Function Execution -------------
 if __name__ == "__main__":
     main()
