@@ -1,9 +1,9 @@
 from src.pick_place.camera import capture_from_webcam, display_image
 
-# Step 1: Capture image from webcam
+# Capture image from webcam
 frame = capture_from_webcam()
 
-# Step 2: Check if image was captured
+# Check if image was captured
 if frame is not None:
 
     print("Webcam is working!")

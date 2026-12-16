@@ -361,17 +361,38 @@ background, object contrast, and camera positioning. During test, I found that t
 against a light background generally provide better contrast for this
 approach.
 
-2. The current detection approach works with the prepared sample images,
-but its parameters may need further tuning for different images and environments. For example, during webcam testing, a rectangular mobile phone held in front of the camera was not detected correctly. This can happen due to factors such as lighting, object contrast, background interference, and incorrect parameters in the vision script. 
+2. The current detection approach works with the prepared sample images, but its parameters may need further tuning for different images and environments. For example, during webcam testing, a rectangular mobile phone held in front of the camera(please refer to Example 3 — Webcam Object Detection) was not detected correctly. This can happen due to factors such as lighting, object contrast, background interference, and incorrect parameters in the vision script. 
 
-3. The robot implementation is simulated in this project. However, the program is designed in such a way that it allows the simulated robot implementation to be replaced with a real robot implementation. For the real robot integration though, more configuration will be required. A real robot will require hardware-specific communication, motion planning, calibration,
+3. The robot implementation is simulated in this project. However, the program is designed in such a way that it allows the simulated robot implementation to be replaced with a real robot implementation. For the real robot integration though, more configuration will be required. For example, hardware-specific communication, motion planning, calibration,
 and appropriate safety mechanisms.
 
 4. The current fake robot implementation simulates successful object release reliably. It does not yet simulate a failure scenario in which the gripper opens but the object remains stuck. In a real robot implementation, additional feedback or sensing would be required to verify successful object release and handle such failures.
 
+5. For one of the objects in test_objects.png image, one rectangular object is being detected as 2 objects(please refer to Example 1 — Webcam Object Detection). This means the algorithm is detecting the rectangles properly but needs more tuning for little bit complicated objects.
+
 ### Potential Future Improvements
 
-Further improvements could include tuning the contour-area thresholds using different camera images and object sizes, improving background rejection, and introducing additional filtering based on object dimensions and aspect ratios. These improvements would help reduce false detections while maintaining the detection of actual rectangular objects. More advanced approaches could also be explored to improve detection reliability under different lighting and background conditions. 
+Further improvements could include proper hardware adjustment, tuning the contour-area thresholds using different camera images and object sizes, improving background rejection, and introducing additional filtering based on object dimensions and aspect ratios. Below are these points in details:
+
+HARDWARE ADJUSTMENT:
+
+1. For proper detection of images, I will first try to provide better lightning conditions so that objects are properly visible.
+
+2. I will Keep the camera stable and perpendicular to the working surface. This can also affect the way objects are detected.
+
+3. I will ensure objects are fully visible and not partially covered by hands or other objects.
+
+SOFTWARE ADJUSTMENT:
+
+2. I will experiment with different threshold types such as Fixed, Otsu and adpative. I think image detection will improve significantly after that.
+
+3. I will tune the area values in contour filtering function. For example, I will choose different values for minimum area and maximum area and test with each of them. This will help in removing unnecessary noise and improved rectangular object detection.
+
+4. I might also Explore trained object-detection models such as YOLO if traditional contour-based techniques cannot reliably distinguish target objects from background objects.
+
+5. I will try to Ignore contours touching the image boundaries where they are likely to represent background regions. This will help segregate the rectangular objects better.
+
+These improvements would help reduce false detections while maintaining the detection of actual rectangular objects. More advanced approaches could also be explored to improve detection reliability under different lighting and background conditions. I will refer to documentation and understand appropriate functions before further experimentation.
 
 ## 12. Assignment Questions
 

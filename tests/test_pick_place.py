@@ -142,7 +142,7 @@ def test_pick_and_place_emergency_stop_during_operation():
 
         def move_to_pose(self, pose):
 
-            # Call the original FakeRobot movement method
+            # Call the original FakeRobot movement method(method overriding)
             result = super().move_to_pose(pose)
 
             # Activate emergency stop after reaching approach pose
@@ -155,7 +155,7 @@ def test_pick_and_place_emergency_stop_during_operation():
     robot = EmergencyStopRobot()
     controller = PickPlaceController(robot)
 
-    # 4. Execute the complete operation
+    # 4. Test the complete operation
     actual_operation = controller.execute_pick_and_place(
         fake_part_provider,
         approach_pose,
