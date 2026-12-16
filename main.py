@@ -59,7 +59,7 @@ def main():
     if args.image:
         image = load_image(args.image)
     else:
-        image = get_camera_image("images/test_objects.jpeg")
+        image = get_camera_image("images/test_objects_main.jpeg")
      
     # ------------ Vision Operations ---------------
     # Step 2: Detect objects

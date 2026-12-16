@@ -19,7 +19,9 @@ def convert_to_grayscale(image):
 # Define threshold function
 def apply_threshold(image):
 
-    ret, thresholded_img = cv2.threshold(image, 127, 255, cv2.THRESH_BINARY_INV)
+    # Blur slightly to reduce noise, then use Otsu to find the optimal threshold
+    blurred_img = cv2.GaussianBlur(image, (5, 5), 0)
+    ret, thresholded_img = cv2.threshold(blurred_img, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
     return thresholded_img
 
 # Detect contours for the image
@@ -54,7 +56,6 @@ def filter_contours(contours, min_area, max_area):
         # 1. Calculate the contour area
         contour_area = cv2.contourArea(contour, oriented=False)
        
-
         # 2. Check whether the area is within the specified range
         if min_area < contour_area < max_area:
 
@@ -199,7 +200,7 @@ def detect_rectangles_on_image(image):
     contours, hierarchy = detect_contours(thresholded_image)
 
     # Step 6: Filter Contours
-    filtered_contours = filter_contours(contours, 3000, 300000)
+    filtered_contours = filter_contours(contours, 2000, 300000)
 
     # Step 7: Compute Bounding rectangles
     bounding_rectangles = calculate_bounding_rectangles(filtered_contours)

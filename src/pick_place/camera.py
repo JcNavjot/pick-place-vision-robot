@@ -2,6 +2,7 @@
 
 import cv2
 import numpy as np
+import time
 
 # ------- Function Definitions ---------
 # check whether image has been loaded succesfully. If yes, then continue
@@ -47,49 +48,64 @@ def display_image(window_name, image):
     cv2.destroyAllWindows()
 
 # Get the Image from Webcam
-def capture_from_webcam():
+def capture_from_webcam(max_retries=3, retry_delay=0.5, camera_index=0):
 
-    # Step 1: Initialise webcam
-    cap = cv2.VideoCapture(0)
+    for attempt in range(1, max_retries + 1):
 
-    try:
-        # Check if webcam opened successfully
-        if not cap.isOpened():
-            print("Could not open webcam.")
-            return None
+        cap = cv2.VideoCapture(camera_index)
 
-        ret, frame = cap.read()
+        try:
+            if not cap.isOpened():
+                print(f"Attempt {attempt}/{max_retries}: Could not open webcam.")
 
-        if not ret:
-            print("Could not capture frame from webcam.")
-            return None
+            else:
+                print("Webcam opened. Press SPACE to capture or ESC to cancel.")
 
-        return frame
+                while True:
+                    ret, frame = cap.read()
 
-    finally:            # Release the camera irrespective of whether image was captured or not.
-        cap.release()
+                    if not ret or frame is None:
+                        print("Could not read webcam frame.")
+                        break
+
+                    cv2.imshow("Live Webcam - Press SPACE to capture", frame)
+
+                    key = cv2.waitKey(1) & 0xFF
+
+                    # Press spacebar to capture the image
+                    if key == ord(' '):
+                        captured_image = frame.copy()
+                        print("Image captured successfully!")
+                        return captured_image
+
+                    # Press esc to cancel the webcam capture action
+                    elif key == 27:  # ESC key
+                        print("Webcam capture cancelled.")
+                        return None
+
+        finally:
+            cap.release()
+            cv2.destroyAllWindows()
+
+        if attempt < max_retries:
+            print("Retrying webcam...")
+            time.sleep(retry_delay)
+
+    print("Webcam unavailable after all attempts.")
+    return None
 
 
 # Get Image from Camera 
-def get_camera_image(image_path):
+def get_camera_image(image_path, max_retries=3):
 
-    # Attempt webcam capture
-    webcam_image = capture_from_webcam()
+    webcam_image = capture_from_webcam(max_retries=max_retries)
 
-    # Check whether a valid frame was returned
     if webcam_image is not None:
-        print("Webcam image captured successfully!")
-        # If successful, use the webcam frame
         return webcam_image
-    
-    # Otherwise, print a fallback message
-    print("Couldn't get image from webcam. Loading default image.")
 
-    # Load the prepared image using load_image()
-    image = load_image(image_path)
+    print("Loading default sample image...")
+    return load_image(image_path)
 
-    # Step 6: Return the selected image
-    return image
 
 
 # ------------- Function Execution ------------

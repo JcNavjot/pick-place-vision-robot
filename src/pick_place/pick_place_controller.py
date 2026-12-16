@@ -18,6 +18,10 @@ class PickPlaceController:
     
         # Continue checking while the timeout has not expired:
         while time.monotonic() - start_time < timeout:
+
+            if self.robot.is_emergency_stop_active():
+                print("Emergency stop activated. Aborting.")
+                return None
     
             # Ask part_provider for an available part
             detected_part = part_provider()
